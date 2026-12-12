@@ -12,7 +12,7 @@
 
 ## Overview
 
-Meaningful relationships fade when context gets buried in scattered notes and manual database forms. Dex replaces data entry with natural speech: speak casually after a meeting or coffee, verify extracted facts with one tap, and walk into your next conversation with immediate context surfaced on your Lock Screen 15 minutes beforehand.
+Meaningful relationships fade when context gets buried in scattered notes and manual database forms. Dex replaces data entry with natural speech: speak casually after a meeting or coffee, verify extracted facts with one tap, and walk into your next conversation with immediate context surfaced on your Lock Screen a few minutes beforehand.
 
 This repository hosts the standalone Next.js product showcase at [`dex.saaryan.com`](https://dex.saaryan.com), built in monochrome Warm Cream and Obsidian to mirror the native iOS app alongside architectural starter scaffolds for the mobile client and extraction backend.
 
@@ -67,7 +67,7 @@ Real iOS Simulator captures dynamically adapt inside [`components/device-frame.t
 
 ## Architecture
 
-Dex keeps your relationship data on your iPhone. A native SwiftUI client owns all persistence (SwiftData, synced across your devices through your private iCloud via CloudKit), and a stateless FastAPI service only performs extraction: it receives a voice note, returns structured JSON, and keeps nothing. There is no account or login; subscriptions run through StoreKit 2 on your Apple ID.
+Dex keeps your relationship data on your iPhone. A native SwiftUI client owns all persistence (SwiftData on the device; sync across your devices through your private iCloud is planned and not live yet), and a stateless FastAPI service only performs extraction: it receives a voice note, returns structured JSON, and keeps nothing. There is no account or login; subscriptions through StoreKit 2 on your Apple ID are planned.
 
 ```mermaid
 graph TD
@@ -82,29 +82,29 @@ graph TD
     end
 
     subgraph Backend["Stateless FastAPI Service (no database)"]
-        Router["POST /capture/audio"]
-        LLM[Gemini Native Audio Extraction<br/>Strict Pydantic JSON Schema]
+        Router["POST /v2/capture/audio"]
+        LLM[Gemini Transcription, then Extraction<br/>Strict Pydantic JSON Schema]
     end
 
-    iCloud[(Private iCloud / CloudKit)]
+    iCloud[(Private iCloud / CloudKit<br/>planned)]
 
     UI -- Audio + Known Contact Map --> Queue
     Queue -- Multipart Upload --> Router
     Router --> LLM
     LLM -- Structured Extraction JSON --> HITL
     HITL -- Approved Update --> Store
-    Store <--> iCloud
+    Store -.-> iCloud
     Store --> Spot
     Store --> Widget
     Events -- Matches Upcoming Attendees --> Store
-    Events -- Briefing 15 Minutes Before Meeting --> Widget
+    Events -- Briefing Minutes Before Meeting --> Widget
 ```
 
 1. **Capture:** the mic sheet records a short `.m4a` voice note off the main thread. If you are offline it waits in a local queue and uploads once you reconnect.
-2. **Extraction:** the FastAPI service sends the audio straight to Gemini (no separate transcription step) along with a map of your known contacts, and enforces a strict Pydantic schema on the response. Temporary audio is deleted when the request finishes.
+2. **Extraction:** the FastAPI service has Gemini transcribe the audio, then extracts the contact from the transcript along with a map of your known contacts, and enforces a strict Pydantic schema on the response. Temporary audio is deleted when the request finishes.
 3. **Review:** every extracted fact, sorted into the four memory buckets (`Top of Mind`, `Context`, `Sparks`, `Background`), appears on a confirmation sheet and is matched to an existing contact before anything saves.
-4. **Persistence:** approved updates are written to SwiftData on the device, indexed in iOS Spotlight, shared with widgets through an App Group, and synced to your other Apple devices through your private CloudKit container.
-5. **Briefing:** a background service reads upcoming calendar events, finds attendee names on-device with Apple's `NLTagger`, matches them to your contacts, and schedules a Lock Screen briefing 15 minutes before the meeting.
+4. **Persistence:** approved updates are written to SwiftData on the device, indexed in iOS Spotlight, shared with widgets through an App Group. Sync to your other Apple devices through your private CloudKit container is planned and not live yet.
+5. **Briefing:** a background service reads upcoming calendar events, finds attendee names on-device with Apple's `NLTagger`, matches them to your contacts, and schedules a Lock Screen briefing a few minutes before the meeting (5 by default, adjustable).
 
 > [!NOTE]
 > Production prompts, active iOS app sources, and backend deployment configuration live in private repositories. `frontend-scaffold/` and `backend-scaffold/` in this repo contain structural reference stubs alongside the live marketing showcase application.
