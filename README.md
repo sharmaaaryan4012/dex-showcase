@@ -101,10 +101,10 @@ graph TD
 ```
 
 1. **Capture:** the mic sheet records a short `.m4a` voice note off the main thread. If you are offline it waits in a local queue and uploads once you reconnect.
-2. **Extraction:** the FastAPI service has Gemini transcribe the audio, then extracts the contact from the transcript along with a map of your known contacts, and enforces a strict Pydantic schema on the response. Temporary audio is deleted when the request finishes.
-3. **Review:** every extracted fact, sorted into the four memory buckets (`Top of Mind`, `Context`, `Sparks`, `Background`), appears on a confirmation sheet and is matched to an existing contact before anything saves.
+2. **Extraction:** the FastAPI service has Gemini transcribe the audio, then extracts the contact from the transcript and enforces a strict Pydantic schema on the response. Temporary audio is deleted when the request finishes.
+3. **Review:** every extracted fact, sorted into the four memory buckets (`Top of Mind`, `Context`, `Sparks`, `Background`), appears on a confirmation sheet and is matched on the phone to an existing contact before anything saves.
 4. **Persistence:** approved updates are written to SwiftData on the device, indexed in iOS Spotlight, shared with widgets through an App Group. Sync to your other Apple devices through your private CloudKit container is planned and not live yet.
-5. **Briefing:** a background service reads upcoming calendar events, finds attendee names on-device with Apple's `NLTagger`, matches them to your contacts, and schedules a Lock Screen briefing a few minutes before the meeting (5 by default, adjustable).
+5. **Briefing:** a background service reads upcoming calendar events, matches invited people to your contacts on-device by email and full name, and schedules a Lock Screen briefing a few minutes before the meeting (5 by default, adjustable).
 
 > [!NOTE]
 > Production prompts, active iOS app sources, and backend deployment configuration live in private repositories. `frontend-scaffold/` and `backend-scaffold/` in this repo contain structural reference stubs alongside the live marketing showcase application.
@@ -120,6 +120,7 @@ dex-showcase/
 │   ├── layout.tsx                 # Global Metadata, JSON-LD schema, theme & chrome shell
 │   ├── page.tsx                   # Static landing entrypoint
 │   ├── robots.ts                  # Robots.txt route for static export
+│   ├── support/, privacy/, terms/ # Help and legal pages
 │   └── sitemap.ts                 # Sitemap XML generator for https://dex.saaryan.com/
 ├── components/
 │   ├── cursor.tsx                 # Desktop custom pointer indicator

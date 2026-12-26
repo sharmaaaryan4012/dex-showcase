@@ -14,6 +14,7 @@ export function Footer() {
             <span aria-hidden className="text-border-strong">/</span>
             <span>&copy; {new Date().getFullYear()} Dex</span>
             <span aria-hidden className="text-border-strong">/</span>
+            <Link href="/support" className="tap hover:text-foreground transition-colors">Support</Link>
             <Link href="/privacy" className="tap hover:text-foreground transition-colors">Privacy</Link>
             <Link href="/terms" className="tap hover:text-foreground transition-colors">Terms</Link>
             <a href="https://www.saaryan.com/" className="tap hover:text-foreground transition-colors">Portfolio</a>

@@ -44,16 +44,19 @@ Traditional CRMs and contact apps ask you to fill in forms and categorize notes,
 ## Privacy and data
 
 - Your contacts and notes are stored on your iPhone (SwiftData). Sync across your devices through your private iCloud is planned and not live yet. Dex runs no central database of user data.
-- No account or login.
+- No account or login. Dex is for people aged 18 and over.
+- Notes are read by Google Gemini, only after the person agrees in the app. It can be turned off in Settings.
+- The contact list and calendar are never sent. Names are matched on the phone.
 - The extraction service is stateless. It receives a note, returns structured facts, and deletes the temporary audio when the request finishes. Topic searches send only the words you typed.
-- Privacy Policy: https://dex.saaryan.com/privacy. Terms: https://dex.saaryan.com/terms.
-- Calendar attendee matching runs on the device with Apple's NaturalLanguage framework.
+- Everything can be exported as one file or erased from Settings.
+- Support: https://dex.saaryan.com/support. Privacy Policy: https://dex.saaryan.com/privacy. Terms: https://dex.saaryan.com/terms.
+- Calendar attendees are matched to people on the device, by email and full name.
 
 ## How it is built
 
 - Native iOS client written in Swift and SwiftUI
-- A stateless Python FastAPI service that sends the audio directly to a multimodal LLM (no separate transcription step) and returns structured JSON validated against a strict schema
-- Apple frameworks: SwiftData, EventKit, NaturalLanguage, CoreSpotlight and WidgetKit
+- A stateless Python FastAPI service that has Google Gemini transcribe the recording, then extract the details, and returns structured JSON validated against a strict schema
+- Apple frameworks: SwiftData, EventKit, Contacts, CoreSpotlight and WidgetKit
 - The product page at dex.saaryan.com is a static Next.js site; its source is public at https://github.com/sharmaaaryan4012/dex-showcase. The iOS app and production backend are private.
 
 ## Links

@@ -11,8 +11,8 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="3 December 2026"
-      intro="Dex is a personal relationship manager for iPhone, made by Aaryan Sharma. It is in pre-release. This page explains what the app and this website do with your information."
+      updated="26 December 2026"
+      intro="Dex is a personal relationship manager for iPhone, made by Aaryan Sharma. It is in beta. This page explains what the app and this website do with your information."
       sections={[
         {
           heading: "What stays on your iPhone",
@@ -20,13 +20,14 @@ export default function PrivacyPage() {
             <>
               <p>
                 The people in Dex and everything you save about them are stored on your iPhone. Dex has no
-                accounts and no database of user data on its servers. If you delete the app or use Erase All
-                Data in Settings, that information is removed from your iPhone.
+                accounts and no database of user data on its servers. Your profiles are also part of your iPhone&apos;s
+                backups if you have those turned on. If you delete the app or use Erase All Data in Settings,
+                that information is removed from your iPhone. You can export a copy from Settings first.
               </p>
               <p>
                 Dex can read your Contacts, Calendar and Reminders, and use your microphone and approximate
                 location, only after you allow each one. Contacts and calendar events are matched on the
-                device. Follow-ups you choose to keep are added to a Dex list in your Reminders app.
+                device, and your contact list and calendar are never sent anywhere. Follow-ups you choose to keep are added to a Dex list in your Reminders app.
               </p>
             </>
           ),
@@ -35,12 +36,19 @@ export default function PrivacyPage() {
           heading: "What is sent to read a note",
           body: (
             <>
-              <p>When you save a voice or typed note, the app sends the following to the Dex server:</p>
+              <p>
+                Dex uses Google Gemini, an AI service, to read notes. The app asks for your agreement before
+                anything is sent, and you can turn it off in Settings at any time. When it is on, each voice or
+                typed note sends the following to the Dex server:
+              </p>
               <ul>
                 <li>the recording or text of that note</li>
-                <li>the names and Dex ids of your contacts, so the note can be matched to the right person</li>
-                <li>what Dex already knows about that person, when you record from their page</li>
+                <li>what Dex already knows about that person, when you add a note from their page</li>
                 <li>the date, and your city if you allowed location</li>
+                <li>
+                  a random id made when Dex is installed, used with your network address to limit how many notes
+                  one phone can send. It isn&apos;t linked to your name or passed to Google
+                </li>
               </ul>
               <p>
                 The server passes this to Google&apos;s Gemini API to pick out names, details and follow-ups,
@@ -82,8 +90,8 @@ export default function PrivacyPage() {
           body: <p>Dex does not sell your information and does not share it for advertising.</p>,
         },
         {
-          heading: "Children",
-          body: <p>Dex is not intended for children under 13.</p>,
+          heading: "Age",
+          body: <p>Dex is for people aged 18 and over.</p>,
         },
         {
           heading: "Changes and contact",
