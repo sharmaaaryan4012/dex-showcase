@@ -1,156 +1,60 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-
-@custom-variant dark (&:where(.dark, .dark *));
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-surface-subtle: var(--surface-subtle);
-  --color-card: var(--surface);
-  --color-card-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-ring: var(--ring);
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
 
 :root {
-  --radius: 0.75rem;
-  --background: #F7F6F2;
-  --foreground: #111111;
-  --surface: #FFFFFF;
-  --surface-subtle: #EFECE5;
-  --muted: #E8E5DD;
-  --muted-foreground: #6E6E73;
-  --accent: #111111;
-  --accent-foreground: #F7F6F2;
-  --border: rgba(17, 17, 17, 0.08);
-  --border-strong: rgba(17, 17, 17, 0.16);
-  --ring: #111111;
+  color-scheme: light dark;
+  --paper: #F7F6F2;
+  --ink: #111111;
+  --quiet: #5C5C61;
+  --line: #D9D6CD;
+  --frame: #111111;
+  --night: #111111;
 }
 
-.dark {
-  --background: #0A0A0A;
-  --foreground: #F5F5F7;
-  --surface: #151515;
-  --surface-subtle: #202020;
-  --muted: #202020;
-  --muted-foreground: #8E8E93;
-  --accent: #F5F5F7;
-  --accent-foreground: #111111;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --ring: #F5F5F7;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0A0A0A;
+    --ink: #F5F5F7;
+    --quiet: #A1A1A6;
+    --line: #2C2C2E;
+    --frame: #3A3A3C;
+    --night: #161616;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-quiet: var(--quiet);
+  --color-line: var(--line);
+  --color-frame: var(--frame);
+  --color-night: var(--night);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+    -webkit-text-size-adjust: 100%;
   }
 
-  * {
-    @apply border-border outline-ring/50;
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   body {
-    @apply bg-background text-foreground;
-    transition: background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
-      color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
   }
 
-  body::after {
-    content: "";
-    position: fixed;
-    inset: -50%;
-    width: 200%;
-    height: 200%;
-    pointer-events: none;
-    z-index: 9998;
-    opacity: 0.018;
-    animation: grain 8s steps(10) infinite;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 
-  .dark body::after {
-    opacity: 0.028;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: no-preference) {
     html {
-      scroll-behavior: auto;
+      scroll-behavior: smooth;
     }
-    body::after {
-      animation: none;
-    }
-  }
-}
-
-@layer utilities {
-  /* Grows the touch area of a small link or button to at least 44px on
-     touch screens without changing how it looks or lays out. */
-  .when-touch {
-    display: none;
-  }
-  @media (pointer: coarse) {
-    .tap {
-      position: relative;
-    }
-    .tap::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: max(100%, 44px);
-      height: max(100%, 44px);
-      transform: translate(-50%, -50%);
-    }
-    .when-touch {
-      display: inline;
-    }
-    .when-mouse {
-      display: none;
-    }
-  }
-
-  @keyframes grain {
-    0% {
-      transform: translate(0, 0);
-    }
-    20% {
-      transform: translate(-5%, -10%);
-    }
-    40% {
-      transform: translate(-15%, 5%);
-    }
-    60% {
-      transform: translate(7%, -15%);
-    }
-    80% {
-      transform: translate(-5%, 10%);
-    }
-    100% {
-      transform: translate(3%, -5%);
-    }
-  }
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  .animate-marquee {
-    animation: marquee 28s linear infinite;
   }
 }

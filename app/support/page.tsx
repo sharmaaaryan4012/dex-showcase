@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/legal-page";
+import { shareTags } from "@/lib/site";
+
+const description = "Help with Dex for iPhone: waiting notes, wrong matches, missing briefings, moving or erasing your data, and how to get in touch.";
 
 export const metadata: Metadata = {
   title: "Support",
-  description: "Help with Dex for iPhone: waiting notes, wrong matches, missing briefings, moving or erasing your data, and how to get in touch.",
-  alternates: { canonical: "https://dex.saaryan.com/support" },
+  description,
+  ...shareTags("Support | Dex", description, "/support/"),
 };
 
 export default function SupportPage() {

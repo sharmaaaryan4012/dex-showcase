@@ -14,29 +14,23 @@ export function LegalPage({
   sections: LegalSection[];
 }) {
   return (
-    <main className="bg-background text-foreground">
-      <article className="max-w-2xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-        <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-          Dex &middot; Updated {updated}
-        </p>
-        <h1 className="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em]">{title}</h1>
-        <p className="mt-5 text-sm sm:text-base text-muted-foreground leading-relaxed">{intro}</p>
-        <div className="mt-10 space-y-9">
-          {sections.map((section) => (
-            <section key={section.heading} className="space-y-3">
-              <h2 className="font-display text-lg sm:text-xl font-semibold tracking-tight">{section.heading}</h2>
-              <div className="space-y-3 text-sm sm:text-[15px] text-muted-foreground leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-foreground">
-                {section.body}
-              </div>
-            </section>
-          ))}
-        </div>
-        <p className="mt-14 text-sm">
-          <Link href="/" className="underline underline-offset-2 text-muted-foreground hover:text-foreground">
-            Back to Dex
-          </Link>
-        </p>
-      </article>
+    <main className="mx-auto max-w-[1200px] px-5 py-14 md:px-10 md:py-24">
+      <h1 className="text-[44px] font-semibold leading-[1.04] tracking-[-0.03em] md:text-[72px]">{title}</h1>
+      <p className="mt-6 max-w-[680px] text-lg leading-normal text-quiet md:text-xl">{intro}</p>
+      <p className="mt-4 text-[15px] text-quiet">Updated {updated}</p>
+      <div className="mt-12 border-b border-line md:mt-16">
+        {sections.map((section) => (
+          <section key={section.heading} className="border-t border-line py-7 lg:flex lg:gap-14">
+            <h2 className="text-xl font-semibold leading-snug lg:w-[320px] lg:shrink-0">{section.heading}</h2>
+            <div className="mt-3 max-w-[680px] space-y-3 text-[17px] leading-relaxed text-quiet lg:mt-0 [&_a:hover]:text-quiet [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5">
+              {section.body}
+            </div>
+          </section>
+        ))}
+      </div>
+      <Link href="/" className="mt-8 inline-flex min-h-11 items-center text-[17px] underline underline-offset-4 hover:text-quiet">
+        Back to Dex
+      </Link>
     </main>
   );
 }

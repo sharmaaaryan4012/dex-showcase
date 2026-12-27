@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/legal-page";
+import { shareTags } from "@/lib/site";
+
+const description = "The terms for using the Dex app and this website.";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "The terms for using the Dex app and this website.",
-  alternates: { canonical: "https://dex.saaryan.com/terms" },
+  description,
+  ...shareTags("Terms of Service | Dex", description, "/terms/"),
 };
 
 export default function TermsPage() {

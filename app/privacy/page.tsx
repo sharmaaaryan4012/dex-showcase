@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/legal-page";
+import { shareTags } from "@/lib/site";
+
+const description = "What Dex stores, what it sends to its server to read a note, and what it never keeps.";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "What Dex stores, what it sends to its server to read a note, and what it never keeps.",
-  alternates: { canonical: "https://dex.saaryan.com/privacy" },
+  description,
+  ...shareTags("Privacy Policy | Dex", description, "/privacy/"),
 };
 
 export default function PrivacyPage() {
