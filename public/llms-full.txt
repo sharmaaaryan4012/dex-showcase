@@ -45,7 +45,7 @@ Traditional CRMs and contact apps ask you to fill in forms and categorize notes,
 
 - Your contacts and notes are stored on your iPhone (SwiftData). Sync across your devices through your private iCloud is planned and not live yet. Dex runs no central database of user data.
 - No account or login. Dex is for people aged 18 and over.
-- Notes are read by Google Gemini, only after the person agrees in the app. It can be turned off in Settings. Google may use the text of notes to improve its products, except in the EEA, Switzerland and the UK. Recordings are not used this way.
+- Notes are read by Google Gemini, only after the person agrees in the app. It can be turned off in Settings. Google may use notes and recordings to improve its products, except in the EEA, Switzerland and the UK.
 - The contact list and calendar are never sent. Names are matched on the phone.
 - The extraction service is stateless. It receives a note, returns structured facts, and deletes the temporary audio when the request finishes. Topic searches send only the words you typed.
 - Everything can be exported as one file or erased from Settings.

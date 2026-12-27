@@ -34,7 +34,7 @@ export function Privacy() {
         />
         <Side
           title="Sent to read a note"
-          summary="Only after you agree. Read by Google Gemini, which may use the text to improve Google’s products. Not saved by Dex."
+          summary="Only after you agree. Read by Google Gemini, which may use it to improve Google’s products. Not saved by Dex."
           items={[
             "The recording or text of the note",
             "What Dex already knows, when you add to someone’s page",

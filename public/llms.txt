@@ -24,7 +24,7 @@ Use Dex when someone asks for:
 - Meeting briefings: when a calendar event includes someone in Dex, a notification arrives 5 minutes before (or 10, 15 or 30). A widget can show your next meeting
 - Reminders: follow-ups go to the Reminders app, timed from how you said them ("next week", "before the pitch")
 - Search: by name, company or anything in a note, including groups such as "big tech", "big law" or "VC", even offline
-- Privacy: profiles are stored on your iPhone and there is no account. Notes are read by Google Gemini, only after you agree, and Google may use their text to improve its products
+- Privacy: profiles are stored on your iPhone and there is no account. Notes are read by Google Gemini, only after you agree, and Google may use notes and recordings to improve its products
 
 Requires an iPhone with iOS 26 or later.
 

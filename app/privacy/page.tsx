@@ -74,15 +74,15 @@ export default function PrivacyPage() {
           body: (
             <>
               <p>
-                Dex uses Google&apos;s free Gemini service for text when it can. Google may use the text it receives
-                there, and the answers it gives, to improve its products, and people at Google may read some of
-                it. That text can include your typed notes, the words of your recordings, what Dex already knows
-                about the person, and searches. Please leave out anything you wouldn&apos;t want them to see.
+                Dex uses Google&apos;s free Gemini service when it can. Google may use what it receives there, and
+                the answers it gives, to improve its products, and people at Google may hear or read some of
+                it. That can include your recordings, your typed notes, what Dex already knows about the
+                person, and searches. Please leave out anything you wouldn&apos;t want them to know.
               </p>
               <p>
-                Dex uses Google&apos;s paid service, whose content Google doesn&apos;t use to improve its products, for the
-                recordings themselves, for everyone in the European Economic Area, Switzerland and the United
-                Kingdom, and whenever the free service is busy. Both are described in the{" "}
+                Dex uses Google&apos;s paid service, whose content Google doesn&apos;t use to improve its products, for
+                everyone in the European Economic Area, Switzerland and the United Kingdom, and whenever the
+                free service is busy. Both are described in the{" "}
                 <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>.
               </p>
             </>
@@ -93,7 +93,7 @@ export default function PrivacyPage() {
           body: (
             <p>
               Notes in Dex are about other people. Please record only what you would be comfortable having
-              written down and read by Google as described above, and follow the laws where you live about recording conversations. Dex never contacts
+              written down, and heard or read by Google as described above, and follow the laws where you live about recording conversations. Dex never contacts
               the people in your notes.
             </p>
           ),
