@@ -14,7 +14,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="26 December 2026"
+      updated="27 December 2026"
       intro="Dex is a personal relationship manager for iPhone, made by Aaryan Sharma. It is in beta. This page explains what the app and this website do with your information."
       sections={[
         {
@@ -56,7 +56,7 @@ export default function PrivacyPage() {
               <p>
                 The server passes this to Google&apos;s Gemini API to pick out names, details and follow-ups,
                 returns the result to your iPhone, and deletes the recording. Dex does not store notes on its
-                server. Google processes the request under its own terms.
+                server.
               </p>
               <p>
                 When Dex moves a profile to a newer format, it sends what it already knows about that person once,
@@ -70,11 +70,30 @@ export default function PrivacyPage() {
           ),
         },
         {
+          heading: "What Google may do with it",
+          body: (
+            <>
+              <p>
+                Dex uses Google&apos;s free Gemini service for text when it can. Google may use the text it receives
+                there, and the answers it gives, to improve its products, and people at Google may read some of
+                it. That text can include your typed notes, the words of your recordings, what Dex already knows
+                about the person, and searches. Please leave out anything you wouldn&apos;t want them to see.
+              </p>
+              <p>
+                Dex uses Google&apos;s paid service, whose content Google doesn&apos;t use to improve its products, for the
+                recordings themselves, for everyone in the European Economic Area, Switzerland and the United
+                Kingdom, and whenever the free service is busy. Both are described in the{" "}
+                <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>.
+              </p>
+            </>
+          ),
+        },
+        {
           heading: "Other people's information",
           body: (
             <p>
               Notes in Dex are about other people. Please record only what you would be comfortable having
-              written down, and follow the laws where you live about recording conversations. Dex never contacts
+              written down and read by Google as described above, and follow the laws where you live about recording conversations. Dex never contacts
               the people in your notes.
             </p>
           ),
