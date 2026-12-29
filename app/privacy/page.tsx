@@ -71,6 +71,12 @@ export default function PrivacyPage() {
                 server.
               </p>
               <p>
+                So that only the real Howdy app can use the server, your iPhone makes a key, and Apple confirms that the
+                key belongs to Howdy. The server checks this and gives your iPhone a pass that is good for a few days.
+                It is used to limit how many notes one phone can send. It holds no name, no note and nothing about the
+                people in Howdy, and it isn&apos;t passed to Google. Erase All Data removes it from your iPhone.
+              </p>
+              <p>
                 When Howdy moves a profile to a newer format, it sends what it already knows about that person once,
                 in the same way, and keeps the previous version on your iPhone so you can undo the change.
               </p>
