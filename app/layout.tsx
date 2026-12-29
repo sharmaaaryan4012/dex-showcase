@@ -67,8 +67,8 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/images/howdy-icon-light.png", media: "(prefers-color-scheme: light)" },
-      { url: "/images/howdy-icon-dark.png", media: "(prefers-color-scheme: dark)" },
+      { url: "/favicon.ico", sizes: "16x16 32x32" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
     ],
     apple: "/images/howdy-icon-light.png",
   },
