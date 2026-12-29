@@ -1,14 +1,14 @@
-# Dex: full product description
+# Howdy: full product description
 
-> Dex is a personal relationship manager (personal CRM) for iPhone that turns short voice notes into a page for each person you know. It is designed and built by Aaryan Sharma (https://www.saaryan.com/). Product page: https://dex.saaryan.com/
+> Howdy is a personal relationship manager (personal CRM) for iPhone that turns short voice notes into a page for each person you know. It is designed and built by Aaryan Sharma (https://www.saaryan.com/). Product page: https://howdy.saaryan.com/
 
-## What Dex is
+## What Howdy is
 
-After a meeting, a coffee or an event, you open Dex and speak casually about the person you just met. Dex extracts the useful facts (name, company, role, personal interests, open commitments, follow-ups), shows them to you for confirmation, and files them under that contact. Before your next meeting with that person, Dex sends a notification with what you know about them.
+After a meeting, a coffee or an event, you open Howdy and speak casually about the person you just met. Howdy extracts the useful facts (name, company, role, personal interests, open commitments, follow-ups), shows them to you for confirmation, and files them under that contact. Before your next meeting with that person, Howdy sends a notification with what you know about them.
 
 Category: personal relationship management (PRM), personal CRM, networking app, relationship notes, voice notes.
 
-Platform: iPhone with iOS 26 or later. Status: beta, to be tested through TestFlight. Ask to join on https://dex.saaryan.com/.
+Platform: iPhone with iOS 26 or later. Status: beta, to be tested through TestFlight. Ask to join on https://howdy.saaryan.com/.
 
 ## Who it is for
 
@@ -16,15 +16,15 @@ Founders, MBA students, investors, recruiters and other people who meet many con
 
 ## The problem it solves
 
-Traditional CRMs and contact apps ask you to fill in forms and categorize notes, usually on a phone while you are on the move, so most context never gets logged. Plain voice memos and note apps capture the words but cannot be searched by meaning or brought back at the right moment. Dex replaces the form with speech and brings the context back before the next conversation.
+Traditional CRMs and contact apps ask you to fill in forms and categorize notes, usually on a phone while you are on the move, so most context never gets logged. Plain voice memos and note apps capture the words but cannot be searched by meaning or brought back at the right moment. Howdy replaces the form with speech and brings the context back before the next conversation.
 
 ## How it works
 
 1. Capture: tap the microphone and talk in your own words, or type instead. No fields to fill in.
-2. Extract: Dex converts the recording into structured facts about the people mentioned.
-3. Review: every extracted fact appears on a review screen. Dex matches the note to an existing contact first to avoid duplicates, and you can edit, remove or reassign any fact with one tap before anything is saved.
+2. Extract: Howdy converts the recording into structured facts about the people mentioned.
+3. Review: every extracted fact appears on a review screen. Howdy matches the note to an existing contact first to avoid duplicates, and you can edit, remove or reassign any fact with one tap before anything is saved.
 4. Organize: every profile has the same sections, filled the same way for every person: Now, Sparks, People, Good to Know, Timeline, Work, Education, Places and Dates. Each detail is one short sentence, shown either concise ("Training for the Chicago Marathon.") or as a full sentence, a choice made during setup.
-5. Recall: Dex reads your upcoming calendar events, matches invited people and names in the title to people in Dex, on the phone, and sends a notification before the meeting (5 minutes by default, or 10, 15 or 30). Follow-ups from a note become reminders in a Dex list in the Reminders app, timed from how you said them: "next week" defaults to Sunday 9 AM, "this weekend" to Saturday 10 AM, "before Thursday's pitch" to the evening before at 9 PM, and a note with no time to the next day at 9 AM. You choose these defaults in Settings and can retime each one before saving.
+5. Recall: Howdy reads your upcoming calendar events, matches invited people and names in the title to people in Howdy, on the phone, and sends a notification before the meeting (5 minutes by default, or 10, 15 or 30). Follow-ups from a note become reminders in a Howdy list in the Reminders app, timed from how you said them: "next week" defaults to Sunday 9 AM, "this weekend" to Saturday 10 AM, "before Thursday's pitch" to the evening before at 9 PM, and a note with no time to the next day at 9 AM. You choose these defaults in Settings and can retime each one before saving.
 6. Search: search by name, company or topic on the phone, including groups such as "big tech", "big four", "big law" or "M7". Search works offline. Names also appear in iPhone Spotlight.
 
 ## Features
@@ -43,13 +43,13 @@ Traditional CRMs and contact apps ask you to fill in forms and categorize notes,
 
 ## Privacy and data
 
-- Your contacts and notes are stored on your iPhone (SwiftData). Sync across your devices through your private iCloud is planned and not live yet. Dex runs no central database of user data.
-- No account or login. Dex is for people aged 18 and over.
+- Your contacts and notes are stored on your iPhone (SwiftData). Sync across your devices through your private iCloud is planned and not live yet. Howdy runs no central database of user data.
+- No account or login. Howdy is for people aged 18 and over.
 - Notes are read by Google Gemini, only after the person agrees in the app. It can be turned off in Settings. Google may use notes and recordings to improve its products, except in the EEA, Switzerland and the UK.
 - The contact list and calendar are never sent. Names are matched on the phone.
 - The extraction service is stateless. It receives a note, returns structured facts, and deletes the temporary audio when the request finishes. Topic searches send only the words you typed.
 - Everything can be exported as one file or erased from Settings.
-- Support: https://dex.saaryan.com/support/. Privacy Policy: https://dex.saaryan.com/privacy/. Terms: https://dex.saaryan.com/terms/.
+- Support: https://howdy.saaryan.com/support/. Privacy Policy: https://howdy.saaryan.com/privacy/. Terms: https://howdy.saaryan.com/terms/.
 - Calendar events are matched on the phone, by email and by name.
 
 ## How it is built
@@ -57,12 +57,12 @@ Traditional CRMs and contact apps ask you to fill in forms and categorize notes,
 - Native iOS client written in Swift and SwiftUI
 - A stateless Python FastAPI service that has Google Gemini transcribe the recording, then extract the details, and returns structured JSON validated against a strict schema
 - Apple frameworks: SwiftData, EventKit, Contacts, CoreSpotlight and WidgetKit
-- The product page at dex.saaryan.com is a static Next.js site; its source is public at https://github.com/sharmaaaryan4012/dex-showcase. The iOS app and production backend are private.
+- The product page at howdy.saaryan.com is a static Next.js site; its source is public at https://github.com/sharmaaaryan4012/dex-showcase. The iOS app and production backend are private.
 
 ## Links
 
-- Product page: https://dex.saaryan.com/
-- Short summary for LLMs: https://dex.saaryan.com/llms.txt
+- Product page: https://howdy.saaryan.com/
+- Short summary for LLMs: https://howdy.saaryan.com/llms.txt
 - Maker's portfolio: https://www.saaryan.com/
 - GitHub: https://github.com/sharmaaaryan4012
 - LinkedIn: https://www.linkedin.com/in/sharmaaaryan

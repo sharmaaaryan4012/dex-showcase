@@ -12,7 +12,7 @@ export function Profile() {
               shot={{
                 light: "/media/profile-light.webp",
                 dark: "/media/profile-dark.webp",
-                alt: "Jane Doe’s page in Dex, with Now, Sparks and People.",
+                alt: "Jane Doe’s page in Howdy, with Now, Sparks and People.",
               }}
             />
           </Phone>

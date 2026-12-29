@@ -17,7 +17,7 @@ export function Search() {
               shot={{
                 light: "/media/search-light.webp",
                 dark: "/media/search-dark.webp",
-                alt: "Searching Dex for VC finds Ben Walker, Partner at Andreessen Horowitz, and Mark Taylor, Partner at Sequoia Capital.",
+                alt: "Searching Howdy for VC finds Ben Walker, Partner at Andreessen Horowitz, and Mark Taylor, Partner at Sequoia Capital.",
               }}
             />
           </Phone>
@@ -25,10 +25,10 @@ export function Search() {
       >
         <Heading>Search “VC” and see who you know in venture.</Heading>
         <Lead>
-          Search by name, company or anything in a note. Dex also knows these groups, so one word finds everyone in
+          Search by name, company or anything in a note. Howdy also knows these groups, so one word finds everyone in
           them, even offline.
         </Lead>
-        <ul aria-label="Groups Dex knows" className="grid grid-cols-2 gap-x-8 border-b border-line text-base lg:text-lg">
+        <ul aria-label="Groups Howdy knows" className="grid grid-cols-2 gap-x-8 border-b border-line text-base lg:text-lg">
           {groups.map((group) => (
             <li key={group} className="border-t border-line py-[11px]">
               {group}

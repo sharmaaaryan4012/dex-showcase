@@ -1,18 +1,18 @@
-# Dex website
+# Howdy website
 
-The product site for Dex, a personal relationship manager for iPhone. Live at [dex.saaryan.com](https://dex.saaryan.com).
+The product site for Howdy, a personal relationship manager for iPhone. Live at [howdy.saaryan.com](https://howdy.saaryan.com).
 
-<img src="public/dex-logo.png" alt="Dex app icon" width="76" />
+<img src="public/howdy-logo.png" alt="Howdy app icon" width="76" />
 
-You talk for a minute after you meet someone. Dex sorts the note into that person's page, shows you what it understood before anything is saved, and reminds you before you see them again. The app is in beta.
+You talk for a minute after you meet someone. Howdy sorts the note into that person's page, shows you what it understood before anything is saved, and reminds you before you see them again. The app is in beta.
 
 | Check a note | One page per person | Search a group |
 | --- | --- | --- |
-| <img src="public/media/review-light.webp" alt="Dex review screen for a note about Jane Doe" width="240" /> | <img src="public/media/profile-light.webp" alt="Jane Doe's page in Dex" width="240" /> | <img src="public/media/search-light.webp" alt="Dex search for VC with two people found" width="240" /> |
+| <img src="public/media/review-light.webp" alt="Howdy review screen for a note about Jane Doe" width="240" /> | <img src="public/media/profile-light.webp" alt="Jane Doe's page in Howdy" width="240" /> | <img src="public/media/search-light.webp" alt="Howdy search for VC with two people found" width="240" /> |
 
 Every picture and the recording on the site come from the beta app in the iOS Simulator, using made-up people.
 
-## How Dex works
+## How Howdy works
 
 1. The app records a note, or takes a typed one. Offline notes wait in a queue on the phone.
 2. A stateless FastAPI service has Google Gemini transcribe the note and pick out the details, checks them against a strict schema, and returns JSON. It keeps nothing.

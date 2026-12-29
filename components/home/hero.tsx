@@ -8,7 +8,7 @@ export function Hero() {
         Remember everyone.
       </h1>
       <p className="mt-6 max-w-[620px] text-balance text-[19px] leading-[1.42] text-quiet md:mt-7 md:text-2xl md:leading-[1.42]">
-        Talk for a minute after you meet someone. Dex keeps what matters and shows it to you before you see them again.
+        Talk for a minute after you meet someone. Howdy keeps what matters and shows it to you before you see them again.
       </p>
       <BetaButton className="mt-6 md:mt-7" />
       <p className="mt-3 text-[15px] text-quiet">For iPhone with iOS 26 or later</p>

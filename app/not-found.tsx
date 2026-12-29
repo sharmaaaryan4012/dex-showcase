@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Page not found",
-  description: "This page does not exist on the Dex site. Head back to the Dex home page.",
+  description: "This page does not exist on the Howdy site. Head back to the Howdy home page.",
   robots: { index: false },
 };
 
@@ -15,7 +15,7 @@ export default function NotFound() {
         This page doesn’t exist.
       </h1>
       <Link href="/" className="mt-6 inline-flex min-h-11 items-center self-start text-[17px] underline underline-offset-4 hover:text-quiet">
-        Go to the Dex home page
+        Go to the Howdy home page
       </Link>
     </main>
   );

@@ -24,9 +24,9 @@ export function Privacy() {
       <div className="mt-10 flex flex-col gap-12 md:flex-row lg:mt-14 lg:gap-20">
         <Side
           title="Stays on your iPhone"
-          summary="Dex has no accounts and no database of your people."
+          summary="Howdy has no accounts and no database of your people."
           items={[
-            "Every profile Dex builds",
+            "Every profile Howdy builds",
             "Your contact list",
             "Your calendar",
             "Searches by name, company or group",
@@ -34,10 +34,10 @@ export function Privacy() {
         />
         <Side
           title="Sent to read a note"
-          summary="Only after you agree. Read by Google Gemini, which may use it to improve Google’s products. Not saved by Dex."
+          summary="Only after you agree. Read by Google Gemini, which may use it to improve Google’s products. Not saved by Howdy."
           items={[
             "The recording or text of the note",
-            "What Dex already knows, when you add to someone’s page",
+            "What Howdy already knows, when you add to someone’s page",
             "The date, and your city if you allow location",
             "The words of a search that nobody matches",
           ]}

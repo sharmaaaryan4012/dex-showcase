@@ -18,12 +18,12 @@ export const viewport: Viewport = {
 const appSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Dex",
-  alternateName: "Dex Personal Relationship Manager",
+  name: "Howdy",
+  alternateName: "Howdy Personal Relationship Manager",
   applicationCategory: "ProductivityApplication",
   operatingSystem: "iOS 26 or later",
   url: `${siteUrl}/`,
-  image: `${siteUrl}/dex-preview.png`,
+  image: `${siteUrl}/howdy-preview.png`,
   featureList: [
     "Voice or typed notes about the people you meet, turned into profile details",
     "Review every detail before it is saved, and undo any save",
@@ -42,9 +42,9 @@ const appSchema = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: homeTitle, template: "%s | Dex" },
+  title: { default: homeTitle, template: "%s | Howdy" },
   description: homeDescription,
-  applicationName: "Dex",
+  applicationName: "Howdy",
   category: "productivity",
   keywords: [
     "personal relationship manager",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     "voice notes",
     "relationship notes",
     "follow-up reminders",
-    "Dex",
+    "Howdy",
     "iPhone app",
     "Aaryan Sharma",
   ],
@@ -67,10 +67,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/images/dex-icon-light.png", media: "(prefers-color-scheme: light)" },
-      { url: "/images/dex-icon-dark.png", media: "(prefers-color-scheme: dark)" },
+      { url: "/images/howdy-icon-light.png", media: "(prefers-color-scheme: light)" },
+      { url: "/images/howdy-icon-dark.png", media: "(prefers-color-scheme: dark)" },
     ],
-    apple: "/images/dex-icon-light.png",
+    apple: "/images/howdy-icon-light.png",
   },
 };
 

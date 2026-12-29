@@ -91,8 +91,8 @@ export default function Navbar() {
 
 function HomeLink({ onClick }: { onClick?: () => void }) {
   return (
-    <Link href="/" aria-label="Dex, home" onClick={onClick} className="flex min-h-11 min-w-11 items-center">
-      <Logo className="h-[26px] w-auto" />
+    <Link href="/" aria-label="Howdy, home" onClick={onClick} className="flex min-h-11 min-w-11 items-center">
+      <Logo className="h-[34px] w-auto" />
     </Link>
   );
 }

@@ -11,7 +11,7 @@ struct DexApp: App {
 
 struct ContentView: View {
     var body: some View {
-        Text("Dex: The Intelligent Personal CRM")
+        Text("Howdy: The Intelligent Personal CRM")
             .padding()
     }
 }

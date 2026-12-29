@@ -29,7 +29,7 @@ export function LegalPage({
         ))}
       </div>
       <Link href="/" className="mt-8 inline-flex min-h-11 items-center text-[17px] underline underline-offset-4 hover:text-quiet">
-        Back to Dex
+        Back to Howdy
       </Link>
     </main>
   );

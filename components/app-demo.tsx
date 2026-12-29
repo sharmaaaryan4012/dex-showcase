@@ -7,8 +7,8 @@ import { useMedia } from "@/lib/use-media";
 /** Where each part of the recording starts, and a moment that shows it best while paused, in seconds. */
 const parts = [
   { name: "Talk", start: 0, still: 6 },
-  { name: "Check", start: 13.8, still: 15 },
-  { name: "Saved", start: 18.8, still: 20.4 },
+  { name: "Check", start: 13.2, still: 14.5 },
+  { name: "Saved", start: 18.4, still: 19 },
 ];
 
 /** The part button that matches a moment in the recording. */
@@ -64,7 +64,7 @@ export function AppDemo() {
           shot={{
             light: "/media/demo-light.webp",
             dark: "/media/demo-dark.webp",
-            alt: "Recording a note in Dex, checking what it understood, and finding it on Jane’s page.",
+            alt: "Recording a note in Howdy, checking what it understood, and finding it on Jane’s page.",
           }}
         />
         {src && !failed && (

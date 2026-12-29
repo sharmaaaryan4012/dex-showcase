@@ -6,7 +6,7 @@ export function Reminders() {
       <div className="flex flex-col gap-5">
         <Heading>What you promised goes to Reminders.</Heading>
         <Lead>
-          Dex listens for timing and picks a sensible moment. You approve each one, and you can change these times.
+          Howdy listens for timing and picks a sensible moment. You approve each one, and you can change these times.
         </Lead>
       </div>
       <div className="mt-9 lg:mt-12">

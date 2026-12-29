@@ -15,7 +15,7 @@ export function Note() {
               shot={{
                 light: "/media/review-light.webp",
                 dark: "/media/review-dark.webp",
-                alt: "Dex review screen. Save to Jane Doe. Reminder: send the deck, January 3, 9:00 AM. Now: expecting a daughter, March 2027. Sparks: training for the Chicago marathon. People: Emma.",
+                alt: "Howdy review screen. Is this the right contact? Jane Doe is selected. Reminder: send the deck to Jane, Sunday, 9:00 AM. Now: expecting a daughter, March 2027. Sparks: training for the Chicago marathon.",
               }}
             />
           </Phone>
@@ -23,12 +23,12 @@ export function Note() {
       >
         <Heading>Say it the way you’d tell a friend.</Heading>
         <blockquote className="text-pretty text-[25px] leading-[1.42] tracking-[-0.012em] lg:text-[34px]">
-          “Just had coffee with <Picked>Jane</Picked>. She’s <Picked>expecting a daughter in March</Picked>, probably
+          “Just had coffee with <Picked>Jane Doe</Picked>. She’s <Picked>expecting a daughter in March</Picked>, probably
           Emma. She’s <Picked>training for the Chicago Marathon</Picked>. I said I’d{" "}
           <Picked>send her the deck next week</Picked>.”
         </blockquote>
         <Lead>
-          Dex sorts the note and shows you what it understood. Nothing reaches a profile until you save it, and every
+          Howdy sorts the note and shows you what it understood. Nothing reaches a profile until you save it, and every
           save can be undone.
         </Lead>
         <p className="text-[15px] text-quiet">Jane is a made-up person. The note and the result are real.</p>

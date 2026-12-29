@@ -1,9 +1,9 @@
 from fastapi import FastAPI, Form, UploadFile, File
 
 app = FastAPI(
-    title="Dex Extraction Service",
+    title="Howdy Extraction Service",
     description=(
-        "Structural scaffold for the stateless Dex extraction API. The service "
+        "Structural scaffold for the stateless Howdy extraction API. The service "
         "stores nothing: contacts live on the device in SwiftData and sync "
         "through the user's private CloudKit container."
     ),

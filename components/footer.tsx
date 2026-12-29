@@ -16,7 +16,7 @@ export function Footer() {
           <a href={linkedin} className={item}>LinkedIn</a>
         </div>
         <p className="flex flex-wrap items-center gap-x-1.5 text-quiet">
-          © {new Date().getFullYear()} Dex. Made by
+          © {new Date().getFullYear()} Howdy. Made by
           <a href={portfolio} className="inline-flex min-h-11 items-center text-ink hover:text-quiet">
             Aaryan Sharma, saaryan.com
           </a>
