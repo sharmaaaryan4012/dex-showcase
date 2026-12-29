@@ -36,4 +36,4 @@ Requires an iPhone with iOS 26 or later.
 
 ## Optional
 
-- [Source for this product page](https://github.com/sharmaaaryan4012/dex-showcase): the Next.js site
+- [Source for this product page](https://github.com/sharmaaaryan4012/howdy-showcase): the Next.js site

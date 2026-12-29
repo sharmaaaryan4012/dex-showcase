@@ -57,7 +57,7 @@ Traditional CRMs and contact apps ask you to fill in forms and categorize notes,
 - Native iOS client written in Swift and SwiftUI
 - A stateless Python FastAPI service that has Google Gemini transcribe the recording, then extract the details, and returns structured JSON validated against a strict schema
 - Apple frameworks: SwiftData, EventKit, Contacts, CoreSpotlight and WidgetKit
-- The product page at howdy.saaryan.com is a static Next.js site; its source is public at https://github.com/sharmaaaryan4012/dex-showcase. The iOS app and production backend are private.
+- The product page at howdy.saaryan.com is a static Next.js site; its source is public at https://github.com/sharmaaaryan4012/howdy-showcase. The iOS app and production backend are private.
 
 ## Links
 
