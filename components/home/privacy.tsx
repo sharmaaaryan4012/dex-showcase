@@ -33,11 +33,12 @@ export function Privacy() {
           ]}
         />
         <Side
-          title="Sent to read a note"
+          title="Sent to read a note or write an email"
           summary="Only after you agree. Read by Google Gemini, which may use it to improve Google’s products. Not saved by Howdy."
           items={[
             "The recording or text of the note",
-            "What Howdy already knows, when you add to someone’s page",
+            "What Howdy already knows, when you add to someone’s page or say their full name",
+            "For an email, first names and what your note says about the meeting",
             "The date, and your city if you allow location",
             "The words of a search that nobody matches",
           ]}

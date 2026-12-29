@@ -8,6 +8,10 @@ export const questions: [string, string][] = [
     "Does it work without a signal?",
     "Yes. Notes wait on your iPhone and are read once you’re back online. Search by name, company or group works offline.",
   ],
+  [
+    "Can Howdy send emails?",
+    "Yes, if you ask for one in a note. You check the draft first. It opens in Mail, or you connect Gmail so that Howdy can send it when you tap Send. Howdy asks Google only for your Gmail address and permission to send. It can’t read your email.",
+  ],
   ["Does it sync between devices?", "Not yet. Profiles live on one iPhone and in its backups."],
 ];
 

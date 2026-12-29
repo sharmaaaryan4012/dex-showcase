@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/legal-page";
 import { shareTags } from "@/lib/site";
 
-const description = "What Howdy stores, what it sends to its server to read a note, and what it never keeps.";
+const description = "What Howdy stores, what it sends to read a note or write an email, and what it never keeps.";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -25,12 +25,21 @@ export default function PrivacyPage() {
                 The people in Howdy and everything you save about them are stored on your iPhone. Howdy has no
                 accounts and no database of user data on its servers. Your profiles are also part of your iPhone&apos;s
                 backups if you have those turned on. If you delete the app or use Erase All Data in Settings,
-                that information is removed from your iPhone. You can export a copy from Settings first.
+                that information is removed from your iPhone. Erase All Data also disconnects Gmail. Reminders you
+                added to Apple&apos;s Reminders app and copies you exported or shared stay where they are. You can
+                export a copy from Settings first.
               </p>
               <p>
-                Howdy can read your Contacts, Calendar and Reminders, and use your microphone and approximate
-                location, only after you allow each one. Contacts and calendar events are matched on the
+                Howdy can read your Contacts, Calendar and Reminders, and use your microphone and location,
+                only after you allow each one. Your iPhone turns the location into the name of a city, and Howdy keeps
+                and sends only that. Contacts and calendar events are matched on the
                 device, and your contact list and calendar are never sent anywhere. Follow-ups you choose to keep are added to a Howdy list in your Reminders app.
+              </p>
+              <p>
+                The groups, backgrounds and occasions you choose for somebody are stored on your iPhone, in its
+                backups and in the file you export. Howdy never guesses a background or an occasion, and doesn&apos;t
+                send them to its server or to Gemini. A greeting you send for an occasion says what it is for, like
+                any message.
               </p>
             </>
           ),
@@ -46,8 +55,11 @@ export default function PrivacyPage() {
               </p>
               <ul>
                 <li>the recording or text of that note</li>
-                <li>what Howdy already knows about that person, when you add a note from their page</li>
-                <li>the date, and your city if you allowed location</li>
+                <li>
+                  what Howdy already knows about that person, when you add a note from their page, or when the note
+                  gives the first and last name of somebody in Howdy and nothing in it suggests that it is someone else
+                </li>
+                <li>the date of the note, and your city if you allowed location</li>
                 <li>
                   a random id made when Howdy is installed, used with your network address to limit how many notes
                   one phone can send. It isn&apos;t linked to your name or passed to Google
@@ -70,6 +82,71 @@ export default function PrivacyPage() {
           ),
         },
         {
+          heading: "Emails Howdy writes",
+          body: (
+            <>
+              <p>
+                When you ask for an email in a note, or meet somebody Howdy writes a thank-you for, Howdy can write a
+                draft. For that it sends the person&apos;s first name, your first name, what you asked for, and what
+                your note says about the meeting and about what was promised. Email addresses are taken out first.
+                The server passes this to Google Gemini in the same way as a note. Some short thank-yous are written
+                on the server without Gemini.
+              </p>
+              <p>
+                Drafts are stored on your iPhone. No email goes to anybody until you tap Send.
+              </p>
+            </>
+          ),
+        },
+        {
+          heading: "Sending with Gmail",
+          body: (
+            <>
+              <p>
+                Connecting Gmail is optional. If you connect it, you sign in on Google&apos;s own page, and Howdy asks
+                for two things: your Gmail address, to show which account you use, and permission to send email for
+                you. Howdy can&apos;t read, search or delete your email, and it can&apos;t see your Google contacts.
+              </p>
+              <p>
+                Your Gmail address is stored in Howdy&apos;s settings on your iPhone and is part of its backups. The key
+                Google gives Howdy is stored in the Keychain of that iPhone and doesn&apos;t move to another one.
+                Neither goes to the Howdy server. When you tap Send, the email goes from your iPhone straight to Google,
+                and Gmail keeps it in Sent like any other. An email that wasn&apos;t sent stays on your iPhone until
+                you send or delete it. After one was sent, the person&apos;s page says that you wrote to them.
+              </p>
+              <p>
+                Howdy uses your Gmail address and this permission only to send the emails you send. They are not used
+                for advertising, not sold, not passed on to anybody else, and not used to train AI.
+              </p>
+              <p>
+                Howdy&apos;s use and transfer to any other app of information received from Google APIs will adhere to the{" "}
+                <a href="https://developers.google.com/terms/api-services-user-data-policy">
+                  Google API Services User Data Policy
+                </a>
+                , including the Limited Use requirements.
+              </p>
+              <p>
+                You can disconnect Gmail in Settings at any time. Howdy then deletes the key and tells Google to end the
+                permission. Disconnect it, or use Erase All Data, before you delete the app: iPhone keeps the key when an
+                app is deleted. You can also end the permission in your{" "}
+                <a href="https://myaccount.google.com/connections">Google Account</a>, under third-party connections.
+              </p>
+            </>
+          ),
+        },
+        {
+          heading: "Health and other sensitive details",
+          body: (
+            <p>
+              If you say something about a person&apos;s health, such as an allergy or an illness, it is part of your
+              note. It is sent to read the note, as described above, and stored on your iPhone with that person. Howdy
+              looks for such details so that it doesn&apos;t lose them or put them with the wrong person, and leaves
+              what it recognizes as health information out of notifications and widgets. It doesn&apos;t add it to
+              emails unless you ask for it.
+            </p>
+          ),
+        },
+        {
           heading: "What Google may do with it",
           body: (
             <>
@@ -77,7 +154,7 @@ export default function PrivacyPage() {
                 Howdy uses Google&apos;s free Gemini service when it can. Google may use what it receives there, and
                 the answers it gives, to improve its products, and people at Google may hear or read some of
                 it. That can include your recordings, your typed notes, what Howdy already knows about the
-                person, and searches. Please leave out anything you wouldn&apos;t want them to know.
+                person, what is sent to write an email, and searches. It doesn&apos;t include your Gmail account. Please leave out anything you wouldn&apos;t want them to know.
               </p>
               <p>
                 Howdy uses Google&apos;s paid service, whose content Google doesn&apos;t use to improve its products, for
@@ -94,7 +171,7 @@ export default function PrivacyPage() {
             <p>
               Notes in Howdy are about other people. Please record only what you would be comfortable having
               written down, and heard or read by Google as described above, and follow the laws where you live about recording conversations. Howdy never contacts
-              the people in your notes.
+              the people in your notes by itself. An email goes out only when you tap Send, and it comes from you.
             </p>
           ),
         },
