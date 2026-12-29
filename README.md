@@ -4,7 +4,7 @@ The product site for Howdy, a personal relationship manager for iPhone. Live at 
 
 <img src="public/howdy-logo.png" alt="Howdy app icon" width="76" />
 
-You talk for a minute after you meet someone. Howdy sorts the note into that person's page, shows you what it understood before anything is saved, and reminds you before you see them again. The app is in beta.
+You talk after you meet someone. Howdy sorts the note into a page for each person it was about, shows you what it understood before anything is saved, and reminds you before you see them again. The app is in internal TestFlight testing and not public yet.
 
 | Check a note | One page per person | Search a group |
 | --- | --- | --- |
@@ -14,10 +14,10 @@ Every picture and the recording on the site come from the beta app in the iOS Si
 
 ## How Howdy works
 
-1. The app records a note, or takes a typed one. Offline notes wait in a queue on the phone.
-2. A stateless FastAPI service has Google Gemini transcribe the note and pick out the details, checks them against a strict schema, and returns JSON. It keeps nothing.
-3. The app matches the note to someone you know and shows a review screen. Nothing is stored until you save.
-4. Profiles live in SwiftData on the iPhone. Search, Spotlight, the widget and meeting notifications all read from there.
+1. The app records a note, or takes a typed one. Siri or the Action button can start a recording on a locked iPhone. Offline notes wait in a queue on the phone.
+2. A stateless FastAPI service has Google Gemini transcribe the note and sort it by person and pick out the details, checks them against a strict schema, and returns JSON. It keeps nothing.
+3. The app matches each person to someone you know and shows a review screen. Nothing is stored until you save.
+4. Profiles live in SwiftData on the iPhone, without iCloud sync for now. Search, Spotlight, the widget and meeting notifications all read from there.
 
 The app and its server are in private repositories. `frontend-scaffold/` and `backend-scaffold/` hold short structural references only.
 
@@ -34,7 +34,7 @@ public/media/         Screenshots and the recording, light and dark
 public/llms*.txt      Plain-text descriptions for AI assistants
 ```
 
-When TestFlight opens, change `betaLink` in `lib/site.ts` and every button follows.
+When the public TestFlight beta opens, change `betaLink` in `lib/site.ts` and every button follows.
 
 ```bash
 npm install
